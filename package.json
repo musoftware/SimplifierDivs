@@ -1,0 +1,150 @@
+{
+  "name": "vs-html-simplifier",
+  "displayName": "HTML Simplifier (Dev Duplicate Cleaner)",
+  "description": "Simplify HTML files by removing or commenting out duplicate sibling elements (like cards, lists, table rows) for faster dev preview.",
+  "version": "1.0.0",
+  "publisher": "SimplifierDevs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/simplifierdevs/vs-html-simplifier"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "html",
+    "cleaner",
+    "simplifier",
+    "duplicate",
+    "deduplicate",
+    "dev-tools"
+  ],
+  "activationEvents": [
+    "onLanguage:html",
+    "onCommand:html-simplifier.simplify",
+    "onCommand:html-simplifier.commentDuplicates",
+    "onCommand:html-simplifier.summaryCommentDuplicates",
+    "onCommand:html-simplifier.changeMode"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "html-simplifier.simplify",
+        "title": "Simplifier: Remove Duplicates (Keep First)",
+        "category": "HTML Simplifier"
+      },
+      {
+        "command": "html-simplifier.commentDuplicates",
+        "title": "Simplifier: Comment Out Duplicates",
+        "category": "HTML Simplifier"
+      },
+      {
+        "command": "html-simplifier.summaryCommentDuplicates",
+        "title": "Simplifier: Replace Duplicates with Summary Comment",
+        "category": "HTML Simplifier"
+      },
+      {
+        "command": "html-simplifier.changeMode",
+        "title": "Simplifier: Change Duplicate Detection Mode",
+        "category": "HTML Simplifier"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorLangId == html",
+          "command": "html-simplifier.simplify",
+          "group": "1_modification@1"
+        },
+        {
+          "when": "editorLangId == html",
+          "command": "html-simplifier.commentDuplicates",
+          "group": "1_modification@2"
+        },
+        {
+          "when": "editorLangId == html",
+          "command": "html-simplifier.summaryCommentDuplicates",
+          "group": "1_modification@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "HTML Simplifier",
+      "properties": {
+        "htmlSimplifier.mode": {
+          "type": "string",
+          "default": "class+tag",
+          "enum": [
+            "class+tag",
+            "tagOnly",
+            "strict"
+          ],
+          "enumDescriptions": [
+            "Match elements with the same HTML tag and CSS classes (recommended for component lists & cards)",
+            "Match elements with the same tag regardless of classes",
+            "Match elements with identical tag and all HTML attributes"
+          ],
+          "description": "Matching criteria for identifying duplicate sibling elements."
+        },
+        "htmlSimplifier.action": {
+          "type": "string",
+          "default": "remove",
+          "enum": [
+            "remove",
+            "comment",
+            "summaryComment"
+          ],
+          "enumDescriptions": [
+            "Delete duplicate elements and keep the first one",
+            "Wrap duplicate elements in HTML comments (<!-- ... -->)",
+            "Delete duplicate elements and leave a summary comment (e.g. <!-- 3 duplicates hidden -->)"
+          ],
+          "description": "Default action to take on duplicate elements when running the default simplify command."
+        },
+        "htmlSimplifier.keepCount": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 1,
+          "description": "Number of duplicate elements to keep before simplifying the rest."
+        },
+        "htmlSimplifier.formatOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically clean up indentation and extra blank lines after simplification."
+        },
+        "htmlSimplifier.ignoreTags": {
+          "type": "array",
+          "default": [
+            "script",
+            "style",
+            "head",
+            "meta",
+            "link",
+            "br",
+            "hr"
+          ],
+          "description": "HTML tags that should never be deduplicated."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test": "tsc -p ./ && node out/test/test-runner.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12"
+  }
+}
